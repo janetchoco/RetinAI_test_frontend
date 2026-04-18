@@ -96,6 +96,22 @@ function App() {
     }
   };
 
+  // Global paste support (Ctrl+V / Cmd+V)
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      if (e.clipboardData) {
+        const items = Array.from(e.clipboardData.items);
+        const imageItem = items.find(item => item.type.startsWith('image/'));
+        if (imageItem) {
+          const f = imageItem.getAsFile();
+          if (f) processFile(f);
+        }
+      }
+    };
+    document.addEventListener('paste', handlePaste);
+    return () => document.removeEventListener('paste', handlePaste);
+  }, []);
+
   const statusColor = (label: string) => {
     switch (label) {
       case 'normal': return 'var(--normal)';
@@ -115,7 +131,12 @@ function App() {
   };
 
   return (
-    <div className="app">
+    <div
+      className="app"
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
       {/* Background atmosphere */}
       <div className="bg-effects" aria-hidden="true">
         <div className="bg-noise" />
