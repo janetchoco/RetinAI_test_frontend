@@ -40,6 +40,13 @@ function App() {
     setPrediction(null);
   };
 
+  const handleClear = () => {
+    setFile(null);
+    setPreview(null);
+    setPrediction(null);
+    setGaugeOffset(GAUGE_C);
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       processFile(e.target.files[0]);
@@ -198,6 +205,7 @@ function App() {
                 </svg>
                 <span className="upload-title">Drop retinal photograph</span>
                 <span className="upload-hint">or click to browse · PNG, JPG</span>
+                <span className="upload-hint">or paste with ⌘V / Ctrl+V</span>
               </div>
             </label>
           </section>
@@ -234,6 +242,9 @@ function App() {
                 
                 {!prediction ? (
                   <div className="viewer-actions">
+                    <button onClick={handleClear} className="btn btn-ghost">
+                      Clear
+                    </button>
                     <label htmlFor="file-upload" className="btn btn-ghost">
                       Change image
                     </label>
@@ -327,6 +338,9 @@ function App() {
                     <label htmlFor="file-upload" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
                       New Patient Scan
                     </label>
+                    <button onClick={handleClear} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
+                      Clear
+                    </button>
                   </div>
                 </div>
               </div>
